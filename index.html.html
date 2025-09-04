@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Role do Casal Furry 🐾❤️</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  background: linear-gradient(135deg, #ffb3ff, #b3d9ff);
+  display:flex; flex-direction:column; align-items:center; justify-content:flex-start;
+  min-height:100vh; padding:20px; color:#fff; overflow-x:hidden; position:relative;
+}
+
+/* Tela inicial escolha idioma e dispositivo */
+#telaEscolha {
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,0.8);
+  display:flex; flex-direction:column; justify-content:center; align-items:center;
+  z-index:100;
+}
+#telaEscolha h2 { margin-bottom:20px; font-size:2rem; text-align:center; }
+#telaEscolha button {
+  margin:10px; padding:20px 40px; font-size:1.5rem; border-radius:25px; border:none;
+  cursor:pointer; background:#ff80d5; color:#fff; box-shadow:0 5px 10px rgba(0,0,0,0.3);
+  transition:0.3s;
+}
+#telaEscolha button:hover { background:#ff33cc; transform:scale(1.05); }
+
+/* Paw prints caindo */
+.paw { position:absolute; top:-50px; font-size:24px; color: rgba(255, 182, 193, 0.8); animation: fall linear infinite; }
+@keyframes fall { 0%{transform:translateY(0) rotate(0deg);opacity:1;}100%{transform:translateY(110vh) rotate(360deg);opacity:0;} }
+
+h1 { margin-top:40px; text-align:center; font-size:2rem; text-shadow:2px 2px 5px rgba(0,0,0,0.3); animation:pulse 2s infinite; z-index:10; position:relative; }
+@keyframes pulse { 0%,100%{transform:scale(1);}50%{transform:scale(1.05);} }
+
+button.mainBtn {
+  background: #ff80d5; border:none; padding:18px 30px; margin:15px 0;
+  font-size:1.3rem; border-radius:30px; cursor:pointer; color:#fff;
+  box-shadow:0 5px 10px rgba(0,0,0,0.3); transition:0.3s, transform 0.2s;
+  width:80%; animation:pulseButton 2s infinite; z-index:10; position:relative;
+}
+button.mainBtn:hover{ background:#ff33cc; transform:scale(1.1);}
+@keyframes pulseButton{0%,100%{transform:scale(1);}50%{transform:scale(1.05);} }
+
+#resultado {
+  margin-top:20px; font-size:1.3rem; text-align:center; padding:20px;
+  background:rgba(0,0,0,0.2); border-radius:20px; width:100%; max-width:500px;
+  min-height:150px; opacity:1; transition:opacity 0.5s, transform 0.5s; z-index:10; position:relative;
+}
+
+.opcao {
+  margin:12px 0; padding:15px; border-radius:15px; background: rgba(255,255,255,0.2);
+  font-size:1.2rem; animation: cardIn 0.5s ease forwards;
+}
+@keyframes cardIn{0%{opacity:0;transform:scale(0.8) rotate(-5deg);}50%{transform:scale(1.05) rotate(2deg);}100%{opacity:1;transform:scale(1) rotate(0deg);}}
+
+#btnReiniciar { position:fixed; bottom:20px; right:20px; width:60px; height:60px;
+border-radius:50%; font-size:2rem; display:flex; align-items:center; justify-content:center;
+padding:0; background:#ff80d5; box-shadow:0 5px 10px rgba(0,0,0,0.3); cursor:pointer; animation:rotate 2s linear infinite; z-index:10; }
+@keyframes rotate{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+
+/* Loader */
+.loader{display:flex; justify-content:center; align-items:center; margin-top:30px;}
+.loader div{width:15px; height:15px; margin:5px; background:#fff; border-radius:50%; animation:bounce 0.6s infinite alternate;}
+.loader div:nth-child(2){animation-delay:0.2s;}
+.loader div:nth-child(3){animation-delay:0.4s;}
+@keyframes bounce{0%{transform:translateY(0);opacity:0.6;}50%{transform:translateY(-15px);opacity:1;}100%{transform:translateY(0);opacity:0.6;}}
+
+/* Ajustes PC/Celular */
+body.pc button.mainBtn { width:50%; font-size:1.2rem; padding:15px 20px; }
+body.pc #resultado { max-width:700px; font-size:1.2rem; }
+body.cel button.mainBtn { width:90%; font-size:1.4rem; padding:18px 25px; }
+body.cel #resultado { max-width:400px; font-size:1.3rem; }
+</style>
+</head>
+<body>
+
+<!-- Tela inicial -->
+<div id="telaEscolha">
+  <h2>Escolha o idioma / Choose your language 🐾</h2>
+  <div>
+    <button onclick="escolherIdioma('pt')">PT-BR</button>
+    <button onclick="escolherIdioma('en')">EN 🇺🇸</button>
+  </div>
+</div>
+
+<h1 id="titulo">Role do Casal Furry 🐾❤️</h1>
+<button class="mainBtn" id="btnSortear" onclick="sortear()">Sortear 2 Opções 🐾</button>
+<div id="resultado">Clique no botão para começar!</div>
+<button id="btnReiniciar" onclick="reiniciar()">🔄</button>
+
+<script>
+let idioma='pt'; // padrão PT-BR
+
+function escolherIdioma(lang){
+  idioma = lang;
+  document.getElementById('telaEscolha').style.display='none';
+  atualizarTexto();
+  // Detectar dispositivo (PC ou Celular)
+  if(window.innerWidth<768){ document.body.classList.add('cel'); } else { document.body.classList.add('pc'); }
+}
+
+// Atualiza textos conforme idioma
+function atualizarTexto(){
+  const textos = {
+    pt: {
+      titulo: "Role do Casal Furry 🐾❤️",
+      sortear: "Sortear 2 Opções 🐾",
+      clique: "Clique no botão para começar!",
+      desafio4: "Não gostei, quero desafio de verdade!",
+      reiniciar: "🔄"
+    },
+    en: {
+      titulo: "Furry Couple's Roll 🐾❤️",
+      sortear: "Draw 2 Options 🐾",
+      clique: "Click the button to start!",
+      desafio4: "I don't like it, give me challenge!",
+      reiniciar: "🔄"
+    }
+  };
+  const t=textos[idioma];
+  document.getElementById('titulo').innerText=t.titulo;
+  document.getElementById('btnSortear').innerText=t.sortear;
+  document.getElementById('resultado').innerText=t.clique;
+  document.getElementById('btnReiniciar').innerText=t.reiniciar;
+}
+
+// Paw prints caindo
+function criarPaws(){
+  for(let i=0;i<30;i++){
+    let paw=document.createElement('div');
+    paw.className='paw';
+    paw.style.left=Math.random()*100+'vw';
+    paw.style.fontSize=(10+Math.random()*30)+'px';
+    paw.style.animationDuration=(4+Math.random()*4)+'s';
+    paw.innerText='🐾';
+    document.body.appendChild(paw);
+  }
+}
+criarPaws();
+
+// Categorias
+const caricias_pt=["Beijar no pescoço 🐶","Massagem lenta 🐱","Carinho no cabelo 🐰","Abraço apertado 🐻","Beijo na orelha 🦊"];
+const safadezas_pt=["Beijo intenso 😼","Striptease rápido 🐯","Mordidinhas provocantes 🐺","Sussurrar quente no ouvido 🐾","Explorar com as mãos 🐾"];
+const brincadeiras_pt=["Roleplay 🎭","Desafio olhar sem rir 🐶","Dado da sorte 🎲","Ficar sem mãos 🙌","Dançar sexy 💃"];
+const mimos_pt=["3 elogios 💖","Bilhete romântico 💌","Cuidar do outro 👑","Trocar mimo 🎁","Fazer cócegas 😂"];
+
+const caricias_en=["Neck kiss 🐶","Slow massage 🐱","Hair caress 🐰","Tight hug 🐻","Ear kiss 🦊"];
+const safadezas_en=["Intense kiss 😼","Quickstrip tease 🐯","Provocative nibbling 🐺","Whisper hot in ear 🐾","Explore with hands 🐾"];
+const brincadeiras_en=["Roleplay 🎭","Staring contest 🐶","Dice challenge 🎲","Hands-free 1 min 🙌","Sexy dance 💃"];
+const mimos_en=["3 compliments 💖","Romantic note 💌","Care for partner 👑","Swap surprise 🎁","Tickle 😂"];
+
+function getCategorias(){
+  if(idioma==='pt') return [
+    {nome:"Carícia", lista:caricias_pt},
+    {nome:"Safadeza", lista:safadezas_pt},
+    {nome:"Brincadeira", lista:brincadeiras_pt},
+    {nome:"Mimo", lista:mimos_pt}
+  ];
+  else return [
+    {nome:"Caress", lista:caricias_en},
+    {nome:"Naughtiness", lista:safadezas_en},
+    {nome:"Play", lista:brincadeiras_en},
+    {nome:"Treat", lista:mimos_en}
+  ];
+}
+
+// Sorteio
+function gerarDesafioCategoria(categoria){ const item=categoria.lista[Math.floor(Math.random()*categoria.lista.length)]; return `${categoria.nome}: ${item}`; }
+function gerarDesafio(){ const categorias=getCategorias(); const cat=categorias[Math.floor(Math.random()*categorias.length)]; return gerarDesafioCategoria(cat); }
+function mostrarLoader(callback){ const resultadoDiv=document.getElementById("resultado"); resultadoDiv.innerHTML=`<div class="loader"><div></div><div></div><div></div></div>`; setTimeout(callback,1000); }
+
+function sortear(){
+  document.getElementById("btnSortear").style.display="none";
+  mostrarLoader(()=>{
+    const s1=gerarDesafio(), s2=gerarDesafio();
+    const t = idioma==='pt'?"Não gostei, quero desafio!":"I don't like it, give me a real challenge!";
+    document.getElementById("resultado").innerHTML=`
+      <div class="opcao">👉 ${s1}</div>
+      <div class="opcao">👉 ${s2}</div>
+      <button onclick="desafioQuatro()">${t}</button>
+    `;
+  });
+}
+
+function desafioQuatro(){
+  mostrarLoader(()=>{
+    const categorias=getCategorias();
+    let cats=[...categorias], escolhidos=[];
+    for(let i=0;i<4;i++){
+      const idx=Math.floor(Math.random()*cats.length);
+      const cat=cats.splice(idx,1)[0];
+      escolhidos.push(gerarDesafioCategoria(cat));
+    }
+    const t = idioma==='pt'?"🔥 Desafio Hardcore: Façam as 4!":"🔥 Hardcore Challenge: Do all 4!";
+    document.getElementById("resultado").innerHTML=`
+      <h2>${t}</h2>
+      ${escolhidos.map(d=>`<div class="opcao">👉 ${d}</div>`).join('')}
+    `;
+  });
+}
+
+function reiniciar(){ location.reload(); }
+</script>
+</body>
+</html>
